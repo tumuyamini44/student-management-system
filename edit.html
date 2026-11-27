@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Edit Student Details</h1>
+    <p>Update student information</p>
+</header>
+
+<main class="container">
+    <section class="form-card">
+        <h2>Update Student</h2>
+
+        <form method="POST">
+            <input type="text" name="name" value="{{ student.name }}" placeholder="Student Name" required>
+            <input type="email" name="email" value="{{ student.email }}" placeholder="Email Address" required>
+            <input type="text" name="course" value="{{ student.course }}" placeholder="Course" required>
+            <input type="tel" name="phone" value="{{ student.phone }}" placeholder="Phone Number" required>
+
+            <button type="submit">Update Student</button>
+            <a class="back-btn" href="/">Back to Dashboard</a>
+        </form>
+    </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>Student Management System</h1>
+    <p>Manage student records easily</p>
+</header>
+
+<main class="container">
+
+    <section class="form-card">
+        <h2>Add New Student</h2>
+
+        <form action="/add" method="POST">
+            <input type="text" name="name" placeholder="Student Name" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="text" name="course" placeholder="Course" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <button type="submit">Add Student</button>
+        </form>
+    </section>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="table-card">
+        <h2>Student Records</h2>
+
+        <input type="text" id="searchInput" placeholder="Search students..." onkeyup="searchStudents()">
+
+        <div class="table-wrapper">
+            <table id="studentTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.id }}</td>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+                        <td>{{ student.phone }}</td>
+                        <td>
+                            <a class="edit-btn" href="/edit/{{ student.id }}">Edit</a>
+
+                            <form class="delete-form" action="/delete/{{ student.id }}" method="POST">
+                                <button class="delete-btn" type="submit"
+                                    onclick="return confirm('Delete this student?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6">No student records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Student Management System | Built with Flask and SQLite</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
